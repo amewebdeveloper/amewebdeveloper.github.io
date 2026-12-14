@@ -497,6 +497,11 @@
                 var age = data[i].studentAge !== "NA" ? data[i].studentAge : null;
                 var instrument = data[i].instrument;
                 var lessonType = data[i].lessonType;
+                
+                // If already dealt with, skip. Otherwise, continue
+                if(data[i].covered) continue;
+                else data[i].covered = true;
+
                 generatedInformation.innerHTML += age !== null ? `<p>Student Name: ${name}<p>
                                                    <p><b>Student Age:</b> ${age}</p>
                                                    <p><b>Instrument Being Learned:</b> ${instrument}</p>
