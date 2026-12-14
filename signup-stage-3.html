@@ -455,9 +455,9 @@
                 listJSON = url.get("instrumentsBeingLearned");
                 listJSON = JSON.parse(listJSON);
                 label = listJSON.length === 1 && listJSON[0].studentName === firstNameValue ? "Name: " : "Parent Name: ";
-                $("showField1").innerHTML = label + firstNameValue + " " + lastNameValue;
-                $("showField2").innerHTML = "Email: " + emailValue;
-                $("showField3").innerHTML = "Phone Number: " + phoneNumberValue;
+                $("showField1").innerHTML = `<b>${label}</b> ${firstNameValue} ${middleNameValue} ${lastNameValue}`;//label + firstNameValue + " " + middleNameValue + " " + lastNameValue;
+                $("showField2").innerHTML = "<b>Email:</b> " + emailValue;
+                $("showField3").innerHTML = "<b>Phone Number:</b> " + phoneNumberValue;
                 $("showField4").innerHTML = checkLearningValue();
                 $("parent_name").value = firstNameValue + (middleNameValue === "" ? " " : " " + middleNameValue + " ") + lastNameValue; // snuck in a conditional to make sure that information goes through smoothely
                 $("email").value = emailValue;
@@ -475,18 +475,18 @@
 
         function checkLearningValue() {
             if (peopleLearningValue === "justYou") {
-                return "People Learning: Yourself";
+                return "<b>People Learning:</b> Yourself";
             } else if (peopleLearningValue === "yourChild") {
                 if (listJSON.length === 1) {
-                    return "People Learning: Your child";
+                    return "<b>People Learning:</b> Your child";
                 } else {
-                    return "People Learning: Your children";
+                    return "<b>People Learning:</b> Your children";
                 }
             } else {
                 if (listJSON.length === 1) {
-                    return "People Learning: You and your child.";
+                    return "<b>People Learning:</b> You and your child.";
                 } else {
-                    return "People Learning: You and your children.";
+                    return "<b>People Learning:</b> You and your children.";
                 }
             }
         }
@@ -498,11 +498,11 @@
                 var instrument = data[i].instrument;
                 var lessonType = data[i].lessonType;
                 generatedInformation.innerHTML += age !== null ? `<p>Student Name: ${name}<p>
-                                                   <p>Student Age: ${age}</p>
-                                                   <p>Instrument Being Learned: ${instrument}</p>
-                                                   <p>Lesson Type: ${lessonType}</p>
-                                                    <br><br>` : `<p>Instrument <b>${firstNameValue} ${lastNameValue}</b> Is Learning: ${instrument}</p>
-                                                                 <p>Lesson Type: ${lessonType}</p>` ;
+                                                   <p><b>Student Age:</b> ${age}</p>
+                                                   <p><b>Instrument Being Learned:</b> ${instrument}</p>
+                                                   <p><b>Lesson Type:</b> ${lessonType}</p>
+                                                    <br><br>` : (peopleLearningValue == "justYou" ? "<p>Instrument you are learning: " : `<p>Instrument <b>${firstNameValue} ${lastNameValue}</b> Is Learning: `) + `<b>${instrument}</b></p>
+                                                                 <p><b>Lesson Type:</b> ${lessonType}</p>`;
                 $("instruments_being_learned_by_each_person").value += `Student Name: ${name}\nStudent Age: ${age}\nInstrument Being Learned: ${instrument}\nLesson Type: ${lessonType}\n\n`;
             }
         }
