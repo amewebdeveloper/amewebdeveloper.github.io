@@ -384,8 +384,8 @@
                 <h2 class="hiddenTags">Reviewing Information</h2>
                 <div id="textHolder">
                     <p>Check to see if all of the information that you put is correct. If everything looks right, hit Submit. Otherwise, go back to the previous page and edit the answers to our prompts.</p><br /><br />
-                    <form id="signupform" name="signupform" class="signupform" action="https://formsubmit.co/3bf8eb0971ce3bd278f8d847d85f31b5 " method="POST">
-                        <input name="_next" type="hidden" id="name" value="https://easeystrings.com/signup-received.html" />
+                    <form id="signupform" name="signupform" class="signupform" action="https://formsubmit.co/3bf8eb0971ce3bd278f8d847d85f31b5" method="POST">
+                        <input name="_next" type="hidden" id="signupReceivedPage" value="https://easeystrings.com/signup-received.html" />
 						<input name="_captcha" type="hidden" value="false">
                         <input type="text" name="parent_name" id="parent_name" />
                         <input type="text" name="email" id="email" />
@@ -458,7 +458,7 @@
                 $("showField1").innerHTML = `<b>${label}</b> ${firstNameValue} ${middleNameValue} ${lastNameValue}`;//label + firstNameValue + " " + middleNameValue + " " + lastNameValue;
                 $("showField2").innerHTML = "<b>Email:</b> " + emailValue;
                 $("showField3").innerHTML = "<b>Phone Number:</b> " + phoneNumberValue;
-                $("showField4").innerHTML = checkLearningValue();
+                $("showField4").innerHTML = checkLearningValue(true);
                 $("parent_name").value = firstNameValue + (middleNameValue === "" ? " " : " " + middleNameValue + " ") + lastNameValue; // snuck in a conditional to make sure that information goes through smoothely
                 $("email").value = emailValue;
                 $("phone_number").value = phoneNumberValue;
@@ -473,20 +473,20 @@
 			return output.replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 		}
 
-        function checkLearningValue() {
+        function checkLearningValue(showHTML = false) {
             if (peopleLearningValue === "justYou") {
-                return "<b>People Learning:</b> Yourself";
+                return showHTML ? "<b>People Learning:</b> Yourself" : "Yourself";
             } else if (peopleLearningValue === "yourChild") {
                 if (listJSON.length === 1) {
-                    return "<b>People Learning:</b> Your child";
+                    return showHTML ? "<b>People Learning:</b> Your child" : "Your child";
                 } else {
-                    return "<b>People Learning:</b> Your children";
+                    return showHTML ? "<b>People Learning:</b> Your children" : "Your children";
                 }
             } else {
                 if (listJSON.length === 1) {
-                    return "<b>People Learning:</b> You and your child.";
+                    return showHTML ? "<b>People Learning:</b> You and your child." : "You and your child";
                 } else {
-                    return "<b>People Learning:</b> You and your children.";
+                    return showHTML ? "<b>People Learning:</b> You and your children." : "You and your children";
                 }
             }
         }
