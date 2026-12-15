@@ -444,8 +444,20 @@
 		var label; // default result
         var generatedInformation = $("generatedInformation");
 
+        var dots = [".", "&nbsp;.", "&nbsp;&nbsp;."];
+        var dotIndex = 0;
+
+        var submittingMessage = $("submittingMessage");
+
         $("submit").onclick = function() {
-            $("submittingMessage").style.display = "initial";
+            submittingMessage.style.display = "initial";
+            setInterval(function() {
+                if(dotIndex == dots.length) {
+                    dotIndex = 0;
+                }
+                submittingMessage.innerHTML = `Submitting, please wait${dots[dotIndex]}`;
+                dotIndex++;
+            }, 500);
         }
 
         window.onload = function () {
