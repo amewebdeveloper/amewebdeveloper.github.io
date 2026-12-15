@@ -404,6 +404,7 @@
                         <input name="_formsubmit_id" type="text" style="display:none">
 
                         <input type="submit" value="Submit" id="submit" />
+                        <p id="submittingMessage" style="display: none;">Submitting, please wait...</p>
                     </form>
                     <p><a href="javascript:window.history.back();" class="previousStage">&leftarrow; Previous Stage</a></p>
                 </div>
@@ -442,6 +443,10 @@
         var signupform = $("signupform");
 		var label; // default result
         var generatedInformation = $("generatedInformation");
+
+        $("submit").onclick = function() {
+            $("submittingMessage").style.display = "initial";
+        }
 
         window.onload = function () {
             try {
