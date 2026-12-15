@@ -18,7 +18,7 @@
     <meta name="keywords" content="violin lessons kansas, violin lessons bazine kansas, violin lessons bazine ks, violin lessons ks, violin lessons ness county kansas, violin lessons ness county ks, violin lessons near ness county kansas, violin lessons near ness county ks, violin lessons near bazine kansas, violin lessons near bazine ks, violin lessons in bazine, violin lessons in bazine kansas, violin lessons in bazine ks, violin lessons in ness county kansas, violin lessons in ness county ks, violin lessons in kansas, violin lessons in ks, viola lessons kansas, viola lessons bazine kansas, viola lessons bazine ks, viola lessons ks, viola lessons ness county kansas, viola lessons ness county ks, viola lessons near ness county kansas, viola lessons near ness county ks, viola lessons near bazine kansas, viola lessons near bazine ks, viola lessons in bazine, viola lessons in bazine kansas, viola lessons in bazine ks, viola lessons in ness county ks, viola lessons in ness county kansas, viola lessons in kansas, viola lessons in ks, cello lessons kansas, cello lessons bazine kansas, cello lessons bazine ks, cello lessons ks, cello lessons ness county kansas, cello lessons ness county ks, cello lessons near ness county kansas, cello lessons near ness county ks, cello lessons near bazine kansas, cello lessons near bazine ks, cello lessons in bazine, cello lessons in bazine kansas, cello lessons in bazine ks, cello lessons in ness county kansas, cello lessons in ness county ks, cello lessons in kansas, cello lessons in ks, cello lessons in ness county, violin lessons in ness county, viola lessons in ness county, violin, cello, viola, violin lessons, cello lessons, viola lessons" />
     <meta name="HandheldFriendly" content="True">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    
+
     <title>Easey Strings</title>
 
     <!-- Google tag (gtag.js) -->
@@ -55,7 +55,6 @@
         }
 
         .textHolder {
-            position: center;
             margin: auto;
             max-width: 1234px;
             padding: 10px;
@@ -80,22 +79,47 @@
         }
 
         .dropdownButton {
-            visibility: hidden; 
+            visibility: hidden;
+        }
 
+        /* ---------------------------------------------------------------
+           Instrument row: [violin image] [stacked instrument list] [cello image]
+           The images are part of the normal page flow (no absolute
+           positioning), so they can never sit on top of the text.
+           --------------------------------------------------------------- */
+        .instrumentRow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin: 10px 0;
+        }
+
+        .instrumentList {
+            flex: 0 0 auto;
+            text-align: center;
+        }
+
+        .instrumentList p {
+            margin: 14px 0;
+        }
+
+        .instrumentRow img {
+            flex: 1 1 0;
+            min-width: 0;
+            max-width: 401px;
+            max-height: 267px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        /* Each photo hugs the list from its own side */
+        #violinBridgeImage {
+            object-position: right center;
         }
 
         #violinCelloImage {
-            max-height: 267px;
-            position: absolute;
-            top: 620px;
-            right: 410px;
-        }
-
-        #violinBridgeImage {
-            max-width: 401px;
-            position: absolute;
-            top: 620px;
-            left: 420px;
+            object-position: left center;
         }
 
         .fancyLetters {
@@ -106,177 +130,18 @@
             display: none;
         }
 
-        @media only screen and (max-width: 1743px) {
-            p {
-                font-size: 20.0pt;
-            }
-
-            #violinCelloImage {
-                
-                max-height: 267px;
-                position: absolute;
-                top: 620px;
-                right: 250px;
-            }
-
-            #violinBridgeImage {
-                
-                max-width: 401px;
-                position: absolute;
-                top: 620px;
-                left: 265.625px;
-            }
-        }
-
-        @media only screen and (max-width: 1600px) {
-            p {
-                font-size: 20.0pt;
-            }
-
-            #violinCelloImage {                
-                max-height: 267px;
-                position: absolute;
-                top: 620px;
-                right: 160px;
-            }
-
-            #violinBridgeImage {                
-                max-width: 401px;
-                position: absolute;
-                top: 620px;
-                left: 170px;
-            }
-        }
-
-        @media only screen and (max-width: 1500px) {
-            p {
-                font-size: 20.0pt;
-            }
-
-            #violinCelloImage {                
-                max-height: 267px;
-                position: absolute;
-                top: 620px;
-                right: 160px;
-            }
-
-            #violinBridgeImage {                
-                max-width: 401px;
-                position: absolute;
-                top: 620px;
-                left: 170px;
-            }
-        }
-
-        @media only screen and (max-width: 1400px) {
-            p {
-                font-size: 20.0pt;
-            }
-
-            #violinCelloImage {                
-                max-height: 267px;
-                position: absolute;
-                top: 620px;
-                right: 160px;
-            }
-
-            #violinBridgeImage {                
-                max-width: 401px;
-                position: absolute;
-                top: 620px;
-                left: 170px;
-            }
-        }
-
-        @media only screen and (max-width: 1350px) {
-            p {
-                font-size: 20.0pt;
-            }
-
-            #violinCelloImage {                
-                max-height: 267px;
-                position: absolute;
-                top: 620px;
-                right: 160px;
-            }
-
-            #violinBridgeImage {                
-                max-width: 401px;
-                position: absolute;
-                top: 620px;
-                left: 170px;
-            }
-        }
-
         @media only screen and (max-width: 1300px) {
-            p {
-                font-size: 20px;
-            }
-
-            #violinCelloImage {
-                max-height: 187px;
-                position: absolute;
-                /*top: 270px;*/
-                top: 580px;
-                right: 30px;
-            }
-
-            #violinBridgeImage {
-                max-width: 281px;
-                position: absolute;
-                /*top: 275px;*/
-                top: 580px;
-                left: 30px;
-            }
-        }
-
-        @media only screen and (max-width: 1192px) {
             p, span {
                 font-size: 20px;
             }
+
+            .instrumentRow img {
+                max-height: 187px;
+            }
         }
 
-        @media only screen and (max-width: 1050px) {
-            p {
-                font-size: 20px;
-            }
-
-            #violinBridgeImage {
-                max-height: 187px;
-                position: absolute;
-                /*top: 625px;*/
-                top:  580px;
-                right: 0;
-            }
-
-            #violinCelloImage {
-                max-height: 187px;
-                position: absolute;
-                top: 580px;
-            }
-        }
-        /*rest of CSS used for taking care of dropdown menu*/
+        /* rest of CSS used for taking care of dropdown menu and the stacked layout */
         @media only screen and (max-width: 974px) {
-
-            p {
-                font-size: 20px;
-            }
-
-            #violinCelloImage {
-                max-height: 267px;
-                position: relative;
-                top: 0;
-                right: 0;
-            }
-
-            #violinBridgeImage {
-                visibility: hidden;
-            }
-
-            #imageCenter {
-                text-align: center;
-            }
-
             #navigationCenter {
                 text-align: center;
                 text-anchor: start;
@@ -286,7 +151,6 @@
                 background-color: white;
                 color: black;
                 padding: 16px;
-                font-size: 16px;
                 border: none;
                 cursor: pointer;
                 font-size: 4.0em;
@@ -325,13 +189,29 @@
             .dropdown:hover .dropbtn {
                 background-color: #3e8e41;
             }
+
+            /* Narrow screens: cello image on top, instrument list below, violin-bridge image hidden */
+            .instrumentRow {
+                flex-direction: column;
+            }
+
+            .instrumentRow img {
+                flex: 0 0 auto;
+                max-height: 267px;
+                max-width: 100%;
+            }
+
+            #violinBridgeImage {
+                display: none;
+            }
+
+            #violinCelloImage {
+                order: -1;
+                object-position: center;
+            }
         }
 
         @media only screen and (max-width: 800px) {
-            p {
-                font-size: 20px;
-            }
-
             #sowNow {
                 width: 400px;
                 height: 224.9211356466877px;
@@ -339,46 +219,24 @@
         }
 
         @media only screen and (max-width: 624px) {
-            p {
-                font-size: 20px;
-            }
-
             #logo {
                 width: 400px;
             }
         }
 
         @media only screen and (max-width: 500px) {
-            p {
-                font-size: 20px;
-            }
-
             #violinCelloImage {
                 max-width: 300px;
-                position: relative;
-                top: 0;
-                right: 0;
             }
         }
 
         @media only screen and (max-width: 440px) {
-            p {
-                font-size: 20px;
-            }
-
             #violinCelloImage {
                 max-width: 250px;
-                position: relative;
-                top: 0;
-                right: 0;
             }
         }
 
         @media only screen and (max-width: 427px) {
-            p {
-                font-size: 20px;
-            }
-
             #sowNow {
                 width: 300px;
                 height: 168.69085173501px;
@@ -386,10 +244,6 @@
         }
 
         @media only screen and (max-width: 400px) {
-            p {
-                font-size: 20px;
-            }
-
             #logo {
                 width: 300px;
             }
@@ -401,10 +255,6 @@
         }
 
         @media only screen and (max-width: 327px) {
-            p {
-                font-size: 20px;
-            }
-
             #sowNow {
                 width: 200px;
                 height: 112.46056782334px;
@@ -412,31 +262,20 @@
         }
 
         @media only screen and (max-width: 318px) {
-            p {
-                font-size: 20px;
-            }
-
             #logo {
                 width: 200px;
             }
         }
 
         @media only screen and (max-width: 310px) {
-            p {
-                font-size: 20px;
-            }
-
             #violinCelloImage {
                 max-width: 200px;
-                position: relative;
-                top: 0;
-                right: 0;
             }
         }
     </style>
 </head>
     <body>
-		<!--HEADER WITH PAGE TITLE-->
+        <!--HEADER WITH PAGE TITLE-->
         <header>
             <nav>
                 <div class="dropdown">
@@ -445,7 +284,7 @@
                     </button>
                     <div class="dropdown-content">
                         <div id="navigationCenter">
-							<!--NAVIGATION LINKS-->
+                            <!--NAVIGATION LINKS-->
                             <a href="/" style="font-size: 2.0em;" title="Home">Home</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                             <a href="contact-us.html" style="font-size: 2.0em;" title="Any questions? Contact us here!">Contact Us</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                             <a href="instrument.html" style="font-size: 2.0em;" title="Wanting information concerning renting instruments? Click here.">Instruments</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -461,25 +300,20 @@
             <div style="text-align: center;">
                 <img id="logo" src="images/logo.png" alt="Easey Strings" class="center">
             </div>
-            <h1 class="hiddenTags">Welcome to Easey Strings Studios!</h1> 
-
-            <div id="imageCenter">
-                <img src="images/violinAndCelloOnSide.JPG" id="violinCelloImage" alt="Instruments on their side." />
-                <img src="images/violinFromBridge.JPG" id="violinBridgeImage" alt="Violin from bridge angle."/>
-            </div>
+            <h1 class="hiddenTags">Welcome to Easey Strings Studios!</h1>
         </header>
 
-		<!--MAIN INFO-->
+        <!--MAIN INFO-->
         <main>
             <article>
-				<h2 class="hiddenTags">Learn About Easey Strings</h2>
+                <h2 class="hiddenTags">Learn About Easey Strings</h2>
                 <section>
-                    <h2 class="hiddenTags">Our Philosophy</h2>                    
+                    <h2 class="hiddenTags">Our Philosophy</h2>
                     <div class="textHolder">
                         <noscript>
                             <p><b>Hmm. It looks as if you don't have JavaScript enabled in your browser. Please enable JavaScript before proceeding to sign up.</b></p>
                         </noscript>
-						<!--First paragraph (info in span tags)-->
+                        <!--First paragraph (info in span tags)-->
                         <p>
                             <span>
                                 There is something unique about the beautiful sound of the string section in an orchestra. When it comes
@@ -487,15 +321,24 @@
                                 the four major string instruments:
                             </span>
                         </p>
-                        <p style="text-align: center;" class="fancyLetters">violin</p>
-                        <p style="text-align: center;" class="fancyLetters">viola</p>
-                        <p style="text-align: center;" class="fancyLetters">cello</p>
-                        <p style="text-align: center;" class="fancyLetters">bass</p>
-						<!--Second paragraph-->
+
+                        <!--INSTRUMENT LIST WITH IMAGES ON EITHER SIDE-->
+                        <div class="instrumentRow">
+                            <img src="images/violinFromBridge.JPG" id="violinBridgeImage" alt="Violin from bridge angle." />
+                            <div class="instrumentList">
+                                <p class="fancyLetters">violin</p>
+                                <p class="fancyLetters">viola</p>
+                                <p class="fancyLetters">cello</p>
+                                <p class="fancyLetters">bass</p>
+                            </div>
+                            <img src="images/violinAndCelloOnSide.JPG" id="violinCelloImage" alt="Instruments on their side." />
+                        </div>
+
+                        <!--Second paragraph-->
                         <p>
                             The opportunity has arrived for you to foster a love for music in yourself or your child. You can also play a
                             part of growing a community of young musicians in your own neighborhood by sponsoring a student for a season. If this
-                            is what you are wanting to accomplish, 
+                            is what you are wanting to accomplish,
                             you can sign yourself or your child up for lessons <a href="signup.html" target="_blank">here.</a> If you have any questions,
                             please let us know on our <a href="contact-us.html">"Contact Us"</a> page, and we will give you more information.
                         </p>
@@ -516,25 +359,5 @@
                <p style="position: relative; bottom: 0; font-size: 12.0pt;" id="developerNotice">Experiencing bugs on this site? Contact our developer <a href="developer-contact.html" target="_blank">here.</a></p>
             </div>
         </footer>
-
-        <script type="text/javascript">
-            function $(id) {
-                return document.getElementById(id);
-            }
-
-            window.onload = function () {
-                setInterval(checkScreenDimensions, 50);
-            }
-
-            function checkScreenDimensions() {
-                var violinCelloImage = $("violinCelloImage");
-                var violinBridgeImage = $("violinBridgeImage");
-                if (window.innerWidth === 1098 && window.innerHeight === 514) {
-                    violinCelloImage.style.top = violinBridgeImage.style.top = "660px;"
-                } else if (window.screen.width === 1098 && window.screen.height === 686) {
-                    violinCelloImage.style.top = violinBridgeImage.style.top = "650px";
-                }
-            }
-        </script>
     </body>
 </html>
